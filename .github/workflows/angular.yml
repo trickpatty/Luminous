@@ -69,7 +69,7 @@ jobs:
         run: npm run build:prod
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: success()
         with:
           name: angular-build-production
@@ -100,7 +100,7 @@ jobs:
         run: npm run build:stg
 
       - name: Upload stg build artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         if: success()
         with:
           name: angular-build-stg
@@ -136,7 +136,7 @@ jobs:
         continue-on-error: true
 
       - name: Upload audit results
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: npm-audit-results
           path: ${{ env.WORKING_DIRECTORY }}/npm-audit.txt
