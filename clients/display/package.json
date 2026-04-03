@@ -67,7 +67,7 @@
     "@tailwindcss/postcss": "^4.1.18",
     "@tailwindcss/typography": "^0.5.19",
     "@types/jasmine": "~5.1.0",
-    "electron": "^35.7.5",
+    "electron": "^41.1.1",
     "electron-builder": "^25.1.8",
     "jasmine-core": "~5.13.0",
     "karma": "~6.4.0",
