@@ -38,8 +38,8 @@
 
     <!-- Authentication -->
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.2" />
-    <PackageVersion Include="Fido2" Version="4.0.0" />
-    <PackageVersion Include="Fido2.AspNet" Version="4.0.0" />
+    <PackageVersion Include="Fido2" Version="4.0.1" />
+    <PackageVersion Include="Fido2.AspNet" Version="4.0.1" />
 
     <!-- Caching -->
     <PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.2" />
