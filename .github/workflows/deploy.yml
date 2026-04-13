@@ -78,7 +78,7 @@ jobs:
             --no-restore
 
       - name: Upload API artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: api-package
           path: ./publish/api
@@ -118,7 +118,7 @@ jobs:
         run: npm run build -- --configuration ${{ matrix.build_config }}
 
       - name: Upload web artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: web-package-${{ matrix.environment }}
           path: ./clients/web/dist/web/browser
@@ -141,7 +141,7 @@ jobs:
 
     steps:
       - name: Azure Login
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -166,7 +166,7 @@ jobs:
 
       - name: Download API artifact
         if: needs.build-api.result == 'success'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: api-package
           path: ./api-package
@@ -180,7 +180,7 @@ jobs:
 
       - name: Download web artifact
         if: needs.build-web.result == 'success'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: web-package-dev
           path: ./web-package
@@ -213,7 +213,7 @@ jobs:
 
     steps:
       - name: Azure Login
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -238,7 +238,7 @@ jobs:
 
       - name: Download API artifact
         if: needs.build-api.result == 'success'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: api-package
           path: ./api-package
@@ -252,7 +252,7 @@ jobs:
 
       - name: Download web artifact
         if: needs.build-web.result == 'success'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: web-package-stg
           path: ./web-package
@@ -285,7 +285,7 @@ jobs:
 
     steps:
       - name: Azure Login
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -310,7 +310,7 @@ jobs:
 
       - name: Download API artifact
         if: needs.build-api.result == 'success'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: api-package
           path: ./api-package
@@ -324,7 +324,7 @@ jobs:
 
       - name: Download web artifact
         if: needs.build-web.result == 'success'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: web-package-prd
           path: ./web-package
